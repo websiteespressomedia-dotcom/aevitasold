@@ -1,0 +1,306 @@
+about page sections - hero, brief intro, our mission & vision, our story, core values, quality control (storico), contact form
+image parallax effect // text bright with scroll like reading gray to white
+
+https://capsules.moyra.co/
+https://renoria.framer.website/about
+https://deformo.framer.website/
+https://elementis.co/
+
+hero & brief intro section -- https://clearpath-template.framer.website/about
+
+
+
+core values section -- https://parisbyemily.com/paris		or
+						https://nakula.framer.website/
+						walk in footstep section design
+
+
+
+
+
+
+
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.65895203775!2d77.7332491!3d12.8652907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae6d004df16c23%3A0xe1c0d9c84f170cc!2sLeverpool%20Tiles%20Bangalore!5e0!3m2!1sen!2sin!4v1773317110381!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+
+
+
+
+
+
+
+
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+export default function About() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const videoWrapperRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      // DESKTOP: Full expansion
+      mm.add("(min-width: 768px)", () => {
+        if (!videoWrapperRef.current || !sectionRef.current) return;
+
+        gsap.to(videoWrapperRef.current, {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "+=150%",
+            scrub: true,
+            pin: true,
+            invalidateOnRefresh: true,
+          },
+          width: "100%",
+          height: "100%",
+          borderRadius: 0,
+          ease: "none",
+        });
+      });
+
+      // MOBILE: Limited expansion (or no expansion)
+      mm.add("(max-width: 767px)", () => {
+        if (!videoWrapperRef.current || !sectionRef.current) return;
+
+        gsap.to(videoWrapperRef.current, {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "+=100%",
+            scrub: true,
+            pin: true,
+            invalidateOnRefresh: true,
+          },
+          // Scale to a large size that fits between the top text and bottom info
+          width: "90vw",
+          height: "45vh",
+          // We must maintain the translation so it stays centered during growth
+          xPercent: -50,
+          yPercent: -50,
+          borderRadius: "8px",
+          ease: "none",
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef },
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full h-screen bg-[#F3F0EB] overflow-hidden flex flex-col p-6 md:p-16"
+    >
+      {/* 1. TOP ROW: Metadata */}
+      <div className="relative z-10 flex justify-between items-start pt-10 mb-8 md:mb-0">
+        <span className="text-[10px] tracking-[0.2em] uppercase font-medium text-[#2A2A2A]">
+          Boyd
+        </span>
+        <span className="text-[10px] tracking-[0.2em] uppercase font-medium text-[#2A2A2A]">
+          &quot;17 — &quot;26
+        </span>
+      </div>
+
+      {/* 2. THE MAIN TITLE (Moved to Top) */}
+      <div className="relative z-10 flex items-center justify-center mt-16 md:mt-0 md:absolute md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full">
+        <h2 className="text-[14vw] md:text-[10vw] font-serif uppercase text-[#3D2B1F] tracking-tighter leading-none flex items-center justify-between md:w-full px-4 md:px-0 md:justify-center gap-[10vw] md:gap-[23vw]">
+          <span>We</span>
+          <span>Are</span>
+        </h2>
+      </div>
+
+      {/* 3. VIDEO LAYER (Pinned to Center) */}
+      <div
+        ref={videoWrapperRef}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[40vw] h-[25vh] md:w-[22vw] md:h-[30vh] overflow-hidden rounded-md shadow-xl"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/videos/tile-section-vid.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/10" />
+      </div>
+
+      {/* 4. BOTTOM ROW: Founder & Description */}
+      <div className="mt-auto relative z-10 flex flex-col md:flex-row justify-between items-center md:items-end gap-8 md:gap-0 pointer-events-auto">
+        <div className="flex items-center gap-4 self-start md:self-auto">
+          <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-300 relative">
+            <Image
+              src="/images/hero/art3.jpg"
+              alt="Founder"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-[#3D2B1F]">Yulia Kim</span>
+            <span className="text-[9px] uppercase tracking-widest text-[#3D2B1F]/60">
+              Founder
+            </span>
+          </div>
+        </div>
+
+        <div className="max-w-[320px] text-left md:text-right flex flex-col items-start md:items-end gap-4 md:gap-6">
+          <p className="text-[12px] md:text-[13px] leading-relaxed text-[#3D2B1F] font-light">
+            BOYD is an online gallery featuring a unique selection of global
+            artworks...
+          </p>
+          <button className="text-[10px] text-black uppercase tracking-[0.3em] font-bold border-b border-[#3D2B1F] pb-1 hover:opacity-50 transition-opacity">
+            About Us
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// "use client";
+
+// import React from "react";
+// import Image from "next/image";
+// import { motion } from "framer-motion";
+
+// const catalogues = [
+//   {
+//     title: "The Stone Archive",
+//     subtitle: "Volume 01",
+//     description: "A comprehensive study of natural textures and mineral compositions.",
+//     image: "/images/hero/core1.avif",
+//     color: "#E5E1DA", // Paper tone
+//   },
+//   {
+//     title: "Minimalist Geometry",
+//     subtitle: "Volume 02",
+//     description: "Focusing on the intersection of light and architectural form.",
+//     image: "/images/hero/core2.avif",
+//     color: "#D4D9D2", // Sage tone
+//   },
+//   {
+//     title: "Tactile Finishes",
+//     subtitle: "Volume 03",
+//     description: "Exploring the sensory relationship between surface and space.",
+//     image: "/images/hero/core3.avif",
+//     color: "#DED7D4", // Clay tone
+//   }
+// ];
+
+// export default function CreativeCatalogue() {
+//   return (
+//     <section className="bg-[#0f0f0f] py-40 px-6 md:px-16 min-h-screen text-white">
+//       <div className="max-w-6xl mx-auto">
+        
+//         {/* Header Section */}
+//         <div className="flex flex-col md:flex-row justify-between items-end mb-32 border-b border-white/10 pb-12">
+//           <h1 className="text-6xl md:text-9xl font-serif italic leading-none">
+//             Archives
+//           </h1>
+//           <p className="text-gray-500 max-w-[280px] text-xs uppercase tracking-widest leading-relaxed">
+//             A digital collection of printed materials, specifications, and design directions.
+//           </p>
+//         </div>
+
+//         {/* Notebook Stack */}
+//         <div className="flex flex-col gap-20">
+//           {catalogues.map((item, index) => (
+//             <motion.div
+//               key={index}
+//               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+//               whileInView={{ opacity: 1, x: 0 }}
+//               viewport={{ once: true, margin: "-100px" }}
+//               transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+//               className={`group relative flex flex-col md:flex-row gap-12 items-center ${
+//                 index % 2 !== 0 ? "md:flex-row-reverse" : ""
+//               }`}
+//             >
+//               {/* THE "NOTEBOOK" CARD */}
+//               <div className="relative w-full md:w-[500px] aspect-[4/5] perspective-1000">
+//                 <div 
+//                   className="relative w-full h-full p-4 transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:rotate-y-12 group-hover:rotate-x-6 group-hover:scale-105"
+//                   style={{ backgroundColor: item.color }}
+//                 >
+//                   {/* Spiral/Binding Detail */}
+//                   <div className="absolute left-4 top-10 bottom-10 flex flex-col justify-between z-20">
+//                     {[...Array(12)].map((_, i) => (
+//                       <div key={i} className="w-3 h-3 rounded-full bg-[#0f0f0f]/20 border border-black/10" />
+//                     ))}
+//                   </div>
+
+//                   {/* Inner Content (The Cover) */}
+//                   <div className="relative w-full h-full bg-white shadow-inner overflow-hidden ml-8 md:ml-10">
+//                     <Image 
+//                       src={item.image} 
+//                       alt={item.title} 
+//                       fill 
+//                       className="object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+//                     />
+//                     <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end text-black">
+//                       <span className="text-[10px] font-bold uppercase tracking-tighter">© 2026</span>
+//                       <span className="text-xs font-serif italic">{item.subtitle}</span>
+//                     </div>
+//                   </div>
+//                 </div>
+//               </div>
+
+//               {/* TEXT CONTENT */}
+//               <div className="flex-1 space-y-6">
+//                 <h2 className="text-4xl md:text-6xl font-medium tracking-tight">
+//                   {item.title}
+//                 </h2>
+//                 <p className="text-gray-400 text-lg max-w-md">
+//                   {item.description}
+//                 </p>
+                
+//                 {/* Download CTA */}
+//                 <button className="group/btn relative flex items-center gap-4 py-4 px-8 border border-white/20 rounded-full hover:border-white transition-colors">
+//                   <span className="text-xs uppercase tracking-[0.2em] font-bold">Download PDF</span>
+//                   <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-black group-hover/btn:translate-x-2 transition-transform">
+//                     ↓
+//                   </div>
+//                 </button>
+//               </div>
+//             </motion.div>
+//           ))}
+//         </div>
+//       </div>
+
+//       <style jsx>{`
+//         .perspective-1000 {
+//           perspective: 1000px;
+//         }
+//         .rotate-y-12 {
+//           transform: rotateY(-15deg);
+//         }
+//         .rotate-x-6 {
+//           transform: rotateX(5deg);
+//         }
+//       `}</style>
+//     </section>
+//   );
+// }
