@@ -14,7 +14,10 @@ export default function SeoBlock() {
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.from(innerRef.current?.querySelectorAll(".seo-el"), {
+    const els = innerRef.current?.querySelectorAll(".seo-el");
+      if (!els) return;
+
+      gsap.from(els, {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top 85%",
