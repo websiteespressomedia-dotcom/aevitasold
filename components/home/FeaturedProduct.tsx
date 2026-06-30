@@ -71,7 +71,9 @@ export default function FeaturedProduct() {
     );
 
     // Subtle parallax scroll on image inner
-    gsap.to(imageRef.current?.querySelector(".inner-img"), {
+    const img = imageRef.current?.querySelector(".inner-img");
+    if (!img) return;
+    gsap.to(img, {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top bottom",
