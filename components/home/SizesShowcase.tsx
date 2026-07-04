@@ -8,24 +8,24 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SIZES_DATA = [
   { 
-    size: "800x1600", 
-    w: 180, h: 360, 
-    img: "/images/products/1200x1800/Liso/CARRARA%20DELCICATO_F1.jpg.jpg" 
-  },
-  { 
-    size: "800x2400", 
-    w: 180, h: 540, 
-    img: "/images/products/1200x1800/Carving/ADLINE%20STATUARIO.jpg" 
-  },
-  { 
     size: "600x1200", 
     w: 135, h: 270, 
     img: "/images/products/1200x1800/Highglossy/CRYSTAL%20GOLD_F3.jpg.jpg" 
   },
   { 
+    size: "800x1600", 
+    w: 180, h: 360, 
+    img: "/images/products/1200x1800/Liso/CARRARA%20DELCICATO_F1.jpg.jpg" 
+  },
+  { 
     size: "1200x1800", 
     w: 270, h: 405, 
     img: "/images/products/1200x1800/Liso%2BCarving/ASH%20FORD%20TUNISIA_F1.jpg.jpg" 
+  },
+  { 
+    size: "800x2400", 
+    w: 180, h: 540, 
+    img: "/images/products/1200x1800/Carving/ADLINE%20STATUARIO.jpg" 
   },
 ];
 
@@ -84,7 +84,7 @@ export default function SizeShowcase() {
   }, []);
 
   return (
-    <section ref={containerRef} className="py-20 md:py-32 w-full min-h-screen flex flex-col justify-center relative font-sans bg-[#EDE7DF] overflow-hidden">
+    <section ref={containerRef} className="py-20 md:py-32 w-full min-h-screen flex flex-col justify-center relative font-sans bg-[#F3F0EB] overflow-hidden">
       
       {/* Decorative leaf shadow / abstract circle */}
       <div className="absolute top-0 right-0 w-[800px] 2xl:w-[1200px] h-[800px] 2xl:h-[1200px] rounded-full border-[1px] border-[#362C26]/5 -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
@@ -101,11 +101,11 @@ export default function SizeShowcase() {
             <div className="w-12 2xl:w-16 h-[1.5px] 2xl:h-[2px] bg-[#A87B5D]"></div>
           </div>
 
-          <h2 className="text-5xl md:text-7xl 2xl:text-[7.5rem] font-serif text-[#362C26] tracking-tight mb-6 2xl:mb-10 leading-tight">
-            Available <span className="text-[#A87B5D] italic font-normal">Sizes</span>
+          <h2 className="text-[12vw] sm:text-[8vw] lg:text-[5vw] leading-[0.85] lg:leading-[0.95] font-serif italic text-[#3D2B1F] tracking-tighter mb-6 2xl:mb-10">
+            Available <br /> Sizes
           </h2>
           
-          <p className="text-[#362C26]/80 text-base md:text-lg 2xl:text-2xl font-medium leading-relaxed max-w-sm 2xl:max-w-xl mb-12 2xl:mb-16">
+          <p className="text-[#362C26]/80 text-base md:text-lg 2xl:text-2xl font-serif leading-relaxed max-w-sm 2xl:max-w-xl mb-12 2xl:mb-16">
             Curated sizes to bring your vision to life.
           </p>
 
@@ -168,52 +168,6 @@ export default function SizeShowcase() {
         </div>
       </div>
 
-      {/* BOTTOM FEATURES */}
-      <div className="w-full max-w-[1440px] 2xl:max-w-[2200px] mx-auto px-6 md:px-12 2xl:px-24 mt-12 lg:mt-16 2xl:mt-24">
-        <div className="border-t border-[#362C26]/10 pt-10 2xl:pt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 2xl:gap-12 lg:divide-x divide-[#362C26]/10">
-          
-          <div className="flex items-center gap-5 2xl:gap-8 sm:px-4 lg:px-8 2xl:px-12">
-            <div className="w-12 h-12 2xl:w-16 2xl:h-16 rounded-full border border-[#362C26]/20 flex items-center justify-center text-[#362C26] shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="2xl:w-8 2xl:h-8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] md:text-[11px] 2xl:text-[14px] font-bold uppercase tracking-widest text-[#362C26] mb-1 2xl:mb-2">VERSATILE SIZES</span>
-              <span className="text-[11px] md:text-xs 2xl:text-base text-[#362C26]/70">Perfect for every space</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-5 2xl:gap-8 sm:px-4 lg:px-8 2xl:px-12">
-            <div className="w-12 h-12 2xl:w-16 2xl:h-16 rounded-full border border-[#362C26]/20 flex items-center justify-center text-[#362C26] shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="2xl:w-8 2xl:h-8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] md:text-[11px] 2xl:text-[14px] font-bold uppercase tracking-widest text-[#362C26] mb-1 2xl:mb-2">PREMIUM QUALITY</span>
-              <span className="text-[11px] md:text-xs 2xl:text-base text-[#362C26]/70">Built for perfection</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-5 2xl:gap-8 sm:px-4 lg:px-8 2xl:px-12">
-            <div className="w-12 h-12 2xl:w-16 2xl:h-16 rounded-full border border-[#362C26]/20 flex items-center justify-center text-[#362C26] shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="2xl:w-8 2xl:h-8"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13"/><path d="M13 3l3 6-4 13"/><path d="M2 9h20"/></svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] md:text-[11px] 2xl:text-[14px] font-bold uppercase tracking-widest text-[#362C26] mb-1 2xl:mb-2">TIMELESS DESIGNS</span>
-              <span className="text-[11px] md:text-xs 2xl:text-base text-[#362C26]/70">Endless possibilities</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-5 2xl:gap-8 sm:px-4 lg:px-8 2xl:px-12">
-            <div className="w-12 h-12 2xl:w-16 2xl:h-16 rounded-full border border-[#362C26]/20 flex items-center justify-center text-[#362C26] shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="2xl:w-8 2xl:h-8"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[10px] md:text-[11px] 2xl:text-[14px] font-bold uppercase tracking-widest text-[#362C26] mb-1 2xl:mb-2">SUSTAINABLE CHOICE</span>
-              <span className="text-[11px] md:text-xs 2xl:text-base text-[#362C26]/70">Crafted with care</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
     </section>
   );
 }

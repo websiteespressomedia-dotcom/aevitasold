@@ -7,7 +7,7 @@ const locations = [
   {
     city: "Ahmedabad",
     address: "B906, Swati Trinity, SP ring road, Ahmedabad, Gujarat",
-    phone: "+91 98765 43210", 
+    phone: "+91 87581 17559", 
     email: "ahmedabad@aevitas.com",
     mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.838210435648!2d72.46683978662529!3d22.992976163800925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9b4edded74ef%3A0x2209f704b87c01f0!2sSWATI%20TRINITY!5e0!3m2!1sen!2sin!4v1773321189631!5m2!1sen!2sin",
     directions: "https://maps.app.goo.gl/JYDB17skygmjNJA48"
@@ -15,7 +15,7 @@ const locations = [
   {
     city: "Morbi",
     address: "410, Pavansut Plaza, National Highway - 8, Morbi, Gujarat",
-    phone: "+91 98765 01234",
+    phone: "+91 87581 17559",
     email: "morbi@aevitas.com",
     mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.6868487762003!2d70.86700427605327!3d22.814064624075773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39598d00365446b7%3A0xffb1a11e93b17603!2sPavansut%20Plaza!5e0!3m2!1sen!2sin!4v1773321462999!5m2!1sen!2sin",
     directions: "https://maps.app.goo.gl/d6kC6JvinURADcPZ9"

@@ -68,6 +68,8 @@ export const metadata: Metadata = {
   },
 };
 
+import CustomCursor from "@/components/common/CustomCursor";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,7 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body cz-shortcut-listen="true" >
-
+        <CustomCursor />
         <SmoothScroll>
           <Navbar />
             <main>
@@ -84,7 +86,6 @@ export default function RootLayout({
             </main>
           <Footer />
         </SmoothScroll>
-
       </body>
     </html>
   );

@@ -1,108 +1,137 @@
+/* eslint-disable */
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import React, { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const MissionVision = () => {
+export default function MissionVision() {
+  const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const image1Ref = useRef<HTMLDivElement>(null);
-  const image2Ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Apply parallax only if the user isn't on a touch device/small screen 
-      // to keep performance smooth and avoid layout jumps
-      const isMobile = window.innerWidth < 768;
+  useGSAP(() => {
+    gsap.registerPlugin(ScrollTrigger);
 
-      [image1Ref.current, image2Ref.current].forEach((img) => {
-        if (!img) return;
-        
-        gsap.to(img, {
-          y: isMobile ? "5%" : "15%", 
-          ease: "none",
-          scrollTrigger: {
-            trigger: img,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
+    const rows = containerRef.current?.querySelectorAll(".mv-row");
+    rows?.forEach((row) => {
+      const els = row.querySelectorAll(".mv-anim-el");
+      gsap.from(Array.from(els), {
+        scrollTrigger: {
+          trigger: row,
+          start: "top 82%",
+          toggleActions: "play none none none",
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1.1,
+        stagger: 0.15,
+        ease: "power3.out",
       });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+    });
+  }, { scope: sectionRef });
 
   return (
-    <section ref={containerRef} className="bg-white py-20 md:py-40 px-6 md:px-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* TOP HEADER */}
-        <div className="flex flex-col md:flex-row items-start mb-16 md:mb-32">
-          <span className="text-[10px] md:text-[12px] uppercase tracking-[0.4em] w-full md:w-[40%] text-zinc-400 mb-6 md:mb-0 font-bold">
-            Mission & Vision
-          </span>
-          <h2 className="text-3xl md:text-5xl lg:text-5xl text-black font-serif w-full md:w-[60%] leading-[1.1] uppercase tracking-tight">
-            We believe interior design <br className="hidden md:block" /> is more than visual beauty
+    <section
+      ref={sectionRef}
+      className="bg-[#F3F0EB] py-24 md:py-32 px-6 md:px-16 lg:px-24 border-t border-b border-[#3D2B1F]/10 relative overflow-hidden"
+    >
+      {/* Decorative background blur */}
+      <div className="absolute right-[-10%] top-[-10%] w-[400px] h-[400px] rounded-full bg-[#A87B5D]/5 filter blur-[80px] pointer-events-none select-none" />
+      <div className="absolute left-[-8%] bottom-[-10%] w-[350px] h-[350px] rounded-full bg-[#3D2B1F]/[0.04] filter blur-[90px] pointer-events-none select-none" />
+
+      <div ref={containerRef} className="max-w-[1440px] mx-auto w-full">
+        {/* Section intro */}
+        <div className="mv-anim-el mb-24 md:mb-32 max-w-4xl">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-[#3D2B1F] tracking-tight leading-tight">
+            We believe interior design <br /> is more than visual beauty
           </h2>
+          <div className="flex flex-col gap-1 mt-6">
+            <div className="w-32 h-[3px] bg-[#3D2B1F]" />
+            <div className="w-20 h-[2px] bg-[#A87B5D]" />
+          </div>
         </div>
 
-        {/* CONTENT GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-24 items-start">
-          
-          {/* Left Column: Text Content */}
-          <div className="md:col-span-5 lg:col-span-4 flex flex-col gap-12 md:gap-20 order-2 md:order-1">
-            <div className="space-y-4 md:space-y-6">
-              <h3 className="text-2xl md:text-3xl text-black font-medium">Our mission</h3>
-              <p className="text-zinc-600 text-base md:text-lg leading-relaxed max-w-md md:max-w-xs">
-                To connect global markets with India’s finest ceramic capabilities by delivering curated tile solutions, consistent quality, and seamless supply experiences that support projects of every scale.              </p>
-            </div>
-
-            <div className="space-y-4 md:space-y-6">
-              <h3 className="text-2xl md:text-3xl text-black font-medium">Our vision</h3>
-              <p className="text-zinc-600 text-base md:text-lg leading-relaxed max-w-md md:max-w-xs">
-                To become a globally trusted ceramic solutions partner, empowering architects, developers, and businesses with exceptional tile collections, reliable supply, and world-class service.              </p>
-            </div>
-          </div>
-
-          {/* Center Column: Large Parallax Image */}
-          <div className="md:col-span-7 lg:col-span-5 order-1 md:order-2">
-            <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-sm bg-zinc-100">
-              <div ref={image1Ref} className="absolute -inset-y-20 md:-inset-y-40 w-full">
-                <Image
-                  src="/images/hero/art2.jpg"
-                  alt="Interior Design Mission"
-                  fill
-                  className="object-cover scale-110 md:scale-150"
-                  sizes="(max-width: 768px) 100vw, 40vw"
-                />
+        {/* ================= MISSION ROW — visual left, text right ================= */}
+        <div className="mv-row flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
+          {/* Visual panel */}
+          <div className="mv-anim-el w-full lg:w-[42%] shrink-0">
+            <div className="relative aspect-[4/5] md:aspect-[3/4] rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#3D2B1F] to-[#2A1D15] shadow-xl">
+              {/* Ghost letterform */}
+              <span
+                className="absolute -left-4 -bottom-10 font-serif italic font-bold text-[#F3F0EB]/[0.06] select-none pointer-events-none leading-none"
+                style={{ fontSize: "min(60vw, 320px)" }}
+              >
+                M
+              </span>
+              {/* Ring accent */}
+              <svg viewBox="0 0 200 200" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] opacity-90">
+                <circle cx="100" cy="100" r="82" stroke="#A87B5D" strokeWidth="1.5" fill="none" strokeDasharray="4 7" />
+                <path d="M 100,30 A 70,70 0 0,1 100,170" stroke="#F3F0EB" strokeWidth="2" fill="none" />
+              </svg>
+              {/* Corner label */}
+              <div className="absolute top-6 left-6 md:top-8 md:left-8">
+                <span className="text-[#F3F0EB]/70 text-[11px] tracking-[0.3em] uppercase font-serif">01 — Purpose</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Small Parallax Image - Hidden on mobile to keep flow clean, or shown below */}
-          <div className="hidden lg:block lg:col-span-3 order-3">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-zinc-100">
-              <div ref={image2Ref} className="absolute -inset-y-40 w-full">
-                <Image
-                  src="/images/hero/art5.jpg"
-                  alt="Interior Design Vision"
-                  fill
-                  className="object-cover scale-110"
-                  sizes="25vw"
-                />
+          {/* Text block */}
+          <div className="w-full lg:w-[58%] lg:pl-4">
+            <p className="mv-anim-el font-serif italic text-[#A87B5D] text-base md:text-lg mb-3">
+              Why we build tile solutions
+            </p>
+            <h3 className="mv-anim-el text-4xl md:text-5xl lg:text-6xl font-serif italic font-bold text-[#3D2B1F] tracking-tight leading-[1.05] mb-6">
+              Mission
+            </h3>
+            <p className="mv-anim-el text-[#3D2B1F]/75 text-base md:text-lg leading-relaxed font-serif max-w-lg">
+              To connect global markets with India's finest ceramic capabilities by delivering
+              curated tile solutions, consistent quality, and seamless supply experiences that
+              support projects of every scale.
+            </p>
+          </div>
+        </div>
+
+        {/* ================= VISION ROW — text left, visual right, offset lower ================= */}
+        <div className="mv-row flex flex-col lg:flex-row-reverse items-center gap-10 lg:gap-20 mt-24 md:mt-32 lg:mt-40">
+          {/* Visual panel */}
+          <div className="mv-anim-el w-full lg:w-[42%] shrink-0">
+            <div className="relative aspect-[4/5] md:aspect-[3/4] rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#A87B5D] to-[#8C6448] shadow-xl">
+              {/* Ghost letterform */}
+              <span
+                className="absolute -right-4 -bottom-10 font-serif italic font-bold text-[#F3F0EB]/[0.10] select-none pointer-events-none leading-none"
+                style={{ fontSize: "min(60vw, 320px)" }}
+              >
+                V
+              </span>
+              {/* Ring accent */}
+              <svg viewBox="0 0 200 200" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] opacity-90">
+                <circle cx="100" cy="100" r="82" stroke="#3D2B1F" strokeWidth="1.5" fill="none" strokeDasharray="4 7" />
+                <path d="M 100,30 A 70,70 0 0,0 100,170" stroke="#F3F0EB" strokeWidth="2" fill="none" />
+              </svg>
+              {/* Corner label */}
+              <div className="absolute top-6 right-6 md:top-8 md:right-8 text-right">
+                <span className="text-[#F3F0EB]/80 text-[11px] tracking-[0.3em] uppercase font-serif">02 — Direction</span>
               </div>
             </div>
           </div>
 
+          {/* Text block */}
+          <div className="w-full lg:w-[58%] lg:pr-4 lg:text-right flex flex-col lg:items-end">
+            <p className="mv-anim-el font-serif italic text-[#3D2B1F]/70 text-base md:text-lg mb-3">
+              Where we're headed next
+            </p>
+            <h3 className="mv-anim-el text-4xl md:text-5xl lg:text-6xl font-serif italic font-bold text-[#A87B5D] tracking-tight leading-[1.05] mb-6">
+              Vision
+            </h3>
+            <p className="mv-anim-el text-[#3D2B1F]/75 text-base md:text-lg leading-relaxed font-serif max-w-lg lg:text-right">
+              To become a globally trusted ceramic solutions partner, empowering architects,
+              developers, and businesses with exceptional tile collections, reliable supply, and
+              world-class service.
+            </p>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default MissionVision;
+}

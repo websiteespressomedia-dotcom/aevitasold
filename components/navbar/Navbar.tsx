@@ -31,12 +31,13 @@ export default function Navbar() {
 
   const isDarkPage = 
     pathname === "/tile-catalogue" || 
+    pathname.startsWith("/tile-catalogue/") ||
     pathname === "/contact" || 
     pathname.startsWith("/porcelain-floor-tiles") || 
     pathname.startsWith("/large-format-porcelain-tiles") || 
     pathname.startsWith("/porcelain-slab-tiles") || 
     pathname === "/about-aevitas-ceramics";
-  const showWhiteLogo = (isDarkPage || isOpen) && !footerInView;
+  const showWhiteLogo = isOpen;
   const isCollectionsPage = 
     pathname.startsWith("/porcelain-floor-tiles") || 
     pathname.startsWith("/large-format-porcelain-tiles") || 
@@ -45,15 +46,9 @@ export default function Navbar() {
   useEffect(() => {
   const observer = new IntersectionObserver(
     ([entry]) => {
-      // This will now only be true when the top of the footer 
-      // hits the top area of the viewport
       setFooterInView(entry.isIntersecting);
     },
     {
-      /* rootMargin: [top, right, bottom, left]
-         -100% bottom margin means the "trigger zone" is reduced to a 
-         thin line at the very top of the browser window.
-      */
       rootMargin: "0px 0px -90% 0px",
       threshold: 0,
     }
@@ -79,26 +74,28 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 w-full z-[999]">
         <nav
-          className={`flex items-center justify-between px-6 md:px-10 py-4 md:py-6 transition-colors duration-500 ${
-            isOpen || footerInView ? "text-black" : "text-orange-500"
+          className={`flex items-center justify-between px-6 md:px-10 py-4 md:py-6 transition-all duration-500 ${
+            isOpen ? "text-white" : isDarkPage ? "text-white" : "text-[#3D2B1F]"
           }`}
         >
           {/* BACKGROUND BLUR OVERLAY */}
           <div
-            className="absolute inset-0 h-24 md:h-32 pointer-events-none transition-all duration-500"
+            className="absolute inset-0 pointer-events-none transition-all duration-500 border-b border-[#3D2B1F]/5 shadow-sm"
             style={{
-              background: "rgba(255, 255, 255, 0.05)",
-              backdropFilter: "blur(8px) saturate(150%)",
-              WebkitBackdropFilter: "blur(8px) saturate(150%)",
-              maskImage: "linear-gradient(to bottom, black 0%, black 40%, transparent 100%)",
-              WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 40%, transparent 100%)",
+              background: isOpen
+                ? "rgba(0, 0, 0, 0)"
+                : isDarkPage
+                ? "rgba(0,0,0,0.25)"
+                : "rgba(255, 255, 255, 0.95)",
+              backdropFilter: isOpen ? "none" : "blur(12px)",
+              WebkitBackdropFilter: isOpen ? "none" : "blur(12px)",
             }}
           />
 
           {/* LEFT SOCIAL LINKS (Desktop Only) */}
-          <div className="hidden md:flex relative gap-6 text-[12px] font-black tracking-[0.1em] z-10">
+          <div className={`hidden md:flex relative gap-6 text-[12px] font-black tracking-[0.1em] z-10 ${isDarkPage && !isOpen ? "text-white" : ""}`}>
             {socialLinks.map((l) => (
-              <a key={l.name} href={l.href} target={l.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className={`hover:opacity-50 transition-opacity flex items-center justify-center ${footerInView ? "opacity-0" : "opacity-100"}`}>
+              <a key={l.name} href={l.href} target={l.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className={`hover:opacity-50 transition-opacity flex items-center justify-center ${footerInView && !isOpen ? "opacity-0" : "opacity-100"}`}>
                 {l.icon}
               </a>
             ))}
@@ -110,7 +107,7 @@ export default function Navbar() {
               href="/"
               id="nav-logo"
               className={`relative block transition-opacity duration-500 ${
-                 isCollectionsPage ? "opacity-0 pointer-events-none" : "opacity-100" 
+                 isCollectionsPage && !isOpen ? "opacity-0 pointer-events-none" : "opacity-100" 
               }`}
               onClick={() => setIsOpen(false)}
             >
@@ -120,14 +117,14 @@ export default function Navbar() {
                   src="/images/logo/Aevitas_Logo_W.png"
                   alt="Aevitas White"
                   fill
-                  className={`object-contain transition-opacity duration-500 ${showWhiteLogo  ? "opacity-100" : "opacity-0"}`}
+                  className={`object-contain transition-opacity duration-500 ${showWhiteLogo || isDarkPage ? "opacity-100" : "opacity-0"}`}
                   priority
                 />
                 <Image
                   src="/images/logo/Aevitas_Logo_B.png"
                   alt="Aevitas Black"
                   fill
-                  className={`object-contain transition-opacity duration-500 ${footerInView || showWhiteLogo ? "opacity-0" : "opacity-100"}`}
+                  className={`object-contain transition-opacity duration-500 ${showWhiteLogo || isDarkPage ? "opacity-0" : "opacity-100"}`}
                   priority
                 />
               </div>
@@ -143,15 +140,15 @@ export default function Navbar() {
           >
             <motion.span
               animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 8 : 0 }}
-              className={`w-7 md:w-8 h-[2px] ${isOpen  ? "bg-white" : "bg-orange-500"}`}
+              className={`w-7 md:w-8 h-[2px] ${isOpen || isDarkPage ? "bg-white" : "bg-[#3D2B1F]"}`}
             />
             <motion.span
               animate={{ opacity: isOpen ? 0 : 1 }}
-              className={`w-7 md:w-8 h-[2px] ${isOpen  ? "bg-white" : "bg-orange-500"}`}
+              className={`w-7 md:w-8 h-[2px] ${isOpen || isDarkPage ? "bg-white" : "bg-[#3D2B1F]"}`}
             />
             <motion.span
               animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -8 : 0 }}
-              className={`w-7 md:w-8 h-[2px] ${isOpen  ? "bg-white" : "bg-orange-500"}`}
+              className={`w-7 md:w-8 h-[2px] ${isOpen || isDarkPage ? "bg-white" : "bg-[#3D2B1F]"}`}
             />
           </button>
           </div>

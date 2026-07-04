@@ -67,7 +67,7 @@ export default function Footer() {
                 />
               </div>
               <h2 className="text-2xl md:text-4xl lg:text-5xl font-serif font-normal text-zinc-600 tracking-normal leading-tight">
-                The Creative Agency—
+                — Tiles and Slab Manufacturer
               </h2>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function Footer() {
             <div className="flex items-center lg:justify-end gap-2 mb-2">
               <div className="w-2.5 h-2.5 border-[3px] rounded-full border-orange-600 animate-pulse" />
               <p className="text-lg md:text-xl lg:text-2xl font-medium leading-snug">
-                Based in Milano <br className="hidden md:block" /> and working remotely.
+                Based in Morbi <br className="hidden md:block" />
               </p>
             </div>
             <p className="text-4xl md:text-5xl font-medium tracking-tighter tabular-nums">
@@ -146,8 +146,8 @@ export default function Footer() {
             <div>
               <p className="text-[10px] uppercase tracking-widest text-zinc-400 mb-4">Offline</p>
               <p className="text-sm leading-relaxed">
-                <span className="font-bold text-orange-600">Arpeggio SRL</span> Via Monte <br />
-                Napoleone 3 20121 Milano
+                <span className="font-bold text-orange-600">Aevitas Ceramics</span> <br />
+                Morbi, 363641 Gujarat 
               </p>
             </div>
             <h4 className="text-3xl md:text-4xl font-bold tracking-tighter mt-6 leading-none whitespace-nowrap">
@@ -157,13 +157,12 @@ export default function Footer() {
 
           <div className="p-6 md:p-10 border-b sm:border-b-0 lg:border-r border-black/10 flex items-center">
             <p className="text-xs md:text-sm text-zinc-500 leading-relaxed">
-              Arpeggio SRL is a company registered in Italy. Design and
-              development services are provided by Arpeggio SRL.
+              Aevitas Ceramics is a trusted porcelain tile exporter from India — supplying high-performance porcelain floor tiles, large format tiles, and slab solutions to importers, distributors, and project suppliers across global markets.
             </p>
           </div>
 
           <div className="p-6 md:p-10 border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-center gap-4">
-            <p className="text-xs text-zinc-500">© 2026 Arpeggio — All rights reserved.</p>
+            <p className="text-xs text-zinc-500">© 2025 Aevitas Ceramics — All rights reserved.</p>
             <div className="flex items-center gap-2">
               <div className="w-6 h-4 border border-black rounded-full flex items-center justify-center text-[8px] font-black">
                 Ω

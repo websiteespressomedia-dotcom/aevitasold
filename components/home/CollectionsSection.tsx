@@ -43,6 +43,7 @@ export default function Collections() {
   const path2Ref = useRef<SVGTextPathElement>(null);
 
   const isAnimating = useRef(false);
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
   const totalSlides = SLIDES.length;
   const paddedSlides = [SLIDES[totalSlides - 1], ...SLIDES, SLIDES[0]];
 
@@ -86,8 +87,16 @@ export default function Collections() {
       const targetIndex = index + direction;
       const currentIndex = index;
 
+      if (activeTimelineRef.current) {
+        activeTimelineRef.current.kill();
+      }
+
       const tl = gsap.timeline({
         onComplete: () => {
+          if (!leftTrackRef.current || !rightTrackRef.current || !textTrackRef.current) {
+            isAnimating.current = false;
+            return;
+          }
           // HANDLE THE INFINITE JUMP
           if (targetIndex === totalSlides + 1) {
             gsap.set(
@@ -115,6 +124,8 @@ export default function Collections() {
           isAnimating.current = false;
         },
       });
+
+      activeTimelineRef.current = tl;
 
       const slides = textTrackRef.current.querySelectorAll(".w-full");
       const currentSlide = slides[currentIndex];
@@ -248,6 +259,9 @@ export default function Collections() {
     startTimer();
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
+      if (activeTimelineRef.current) {
+        activeTimelineRef.current.kill();
+      }
     };
   }, [startTimer]);
 

@@ -83,7 +83,7 @@ export default function ContactSection() {
               <p className="text-white text-lg md:text-xl font-light">B906, Swati Trinity, SP ring road,<br /> Ahmedabad, Gujarat, India</p>
               <a href="https://maps.app.goo.gl/JYDB17skygmjNJA48" target="_blank" className="inline-block text-zinc-500 hover:text-white transition-colors text-sm border-b border-zinc-800 pb-1">View on Maps</a>
             </div>
-            <p className="text-zinc-400 font-light">+91 98765 43210</p>
+            <p className="text-zinc-400 font-light">+91 87581 17559</p>
           </div>
 
           <div className="flex flex-col gap-6">
@@ -92,7 +92,7 @@ export default function ContactSection() {
               <p className="text-white text-lg md:text-xl font-light">410, Pavansut Plaza, National Highway - 8,<br /> Morbi, Gujarat, India</p>
               <a href="https://maps.app.goo.gl/d6kC6JvinURADcPZ9" target="_blank" className="inline-block text-zinc-500 hover:text-white transition-colors text-sm border-b border-zinc-800 pb-1">View on Maps</a>
             </div>
-            <p className="text-zinc-400 font-light">+91 98765 43210</p>
+            <p className="text-zinc-400 font-light">+91 87581 17559</p>
           </div>
         </div>
       </div>

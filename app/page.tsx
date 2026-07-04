@@ -1,12 +1,10 @@
-import fs from "fs";
-import path from "path";
+import { getAllProducts } from "@/lib/products";
 import Hero from "@/components/home/Hero";
+import HeroIntro from "@/components/home/HeroIntro";
 import About from "@/components/home/About";
 import Collections from "@/components/home/CollectionsSection";
-
 import Sizes from "@/components/home/SizesShowcase";
-import Introduction from "@/components/home/Introduction";
-import FeaturedProduct from "@/components/home/FeaturedProduct";
+import InteractiveBlocks from "@/components/home/InteractiveBlocks";
 import Faq from "@/components/home/Faq";
 import ReelsCarousel from "@/components/home/ReelsCarousel";
 import SeoBlock from "@/components/home/SeoBlock";
@@ -14,38 +12,12 @@ import ContactForm from "@/components/home/ContactForm";
 import QuotePopup from "@/components/home/QuotePopup";
 
 function getProductsFromDisk() {
-  const productsDir = path.join(process.cwd(), "public", "images", "products");
-  const products: any[] = [];
-
-  if (fs.existsSync(productsDir)) {
-    const sizeFolders = fs.readdirSync(productsDir, { withFileTypes: true })
-      .filter(dirent => dirent.isDirectory())
-      .map(dirent => dirent.name);
-
-    for (const size of sizeFolders) {
-      const sizeDirPath = path.join(productsDir, size);
-      
-      const finishFolders = fs.readdirSync(sizeDirPath, { withFileTypes: true })
-        .filter(dirent => dirent.isDirectory())
-        .map(dirent => dirent.name);
-
-      for (const finish of finishFolders) {
-        const finishDirPath = path.join(sizeDirPath, finish);
-        
-        const files = fs.readdirSync(finishDirPath, { withFileTypes: true })
-          .filter(dirent => dirent.isFile() && /\.(jpg|jpeg|png|webp|avif)$/i.test(dirent.name))
-          .map(dirent => dirent.name);
-
-        for (const file of files) {
-          products.push({
-            src: `/images/products/${encodeURIComponent(size)}/${encodeURIComponent(finish)}/${encodeURIComponent(file)}`,
-            finish: finish,
-            size: size
-          });
-        }
-      }
-    }
-  }
+  const rawProducts = getAllProducts();
+  const products = rawProducts.map(p => ({
+    src: p.image,
+    finish: p.category,
+    size: p.size
+  }));
 
   if (products.length === 0) {
     return [
@@ -70,8 +42,7 @@ export default function Home() {
       <About />
       <Collections />
       <Sizes />
-      <Introduction />
-      <FeaturedProduct />
+      <InteractiveBlocks />
       <Faq />
       <ReelsCarousel />
       <SeoBlock />

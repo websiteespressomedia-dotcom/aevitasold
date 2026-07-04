@@ -222,8 +222,7 @@ export default function Hero({ products = [] }: { products?: HeroProduct[] }) {
         className="relative z-10 text-center px-4 mb-10 md:mb-20"
       >
         <h1 className="text-[7.2vw] md:text-[5vw] leading-[1.25] md:leading-[1.15] font-serif uppercase text-white tracking-wide max-w-[95%] mx-auto">
-          Porcelain <br />
-          Floor Tile <br />
+          Porcelain Tile<br />
           Manufacturer <span className="font-serif italic text-orange-500 lowercase mx-1 md:mx-2 font-normal">&amp;</span> Exporter
         </h1>
 

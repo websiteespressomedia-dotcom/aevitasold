@@ -16,23 +16,50 @@ export default function FAQ() {
   const [activeTab, setActiveTab] = useState("Buyers");
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const toggleFAQ = (index: number) => {
-    const isOpening = openIndex !== index;
-    
+  const openFAQ = (index: number) => {
     if (openIndex !== null && openIndex !== index) {
-      gsap.to(contentRefs.current[openIndex], { height: 0, opacity: 0, duration: 0.4, ease: "power2.inOut" });
+      const prevIndex = openIndex;
+      if (contentRefs.current[prevIndex]) {
+        gsap.to(contentRefs.current[prevIndex], {
+          height: 0,
+          opacity: 0,
+          duration: 0.4,
+          ease: "power2.inOut",
+          overwrite: "auto"
+        });
+      }
     }
-
     if (contentRefs.current[index]) {
       gsap.to(contentRefs.current[index], {
-        height: isOpening ? "auto" : 0,
-        opacity: isOpening ? 1 : 0,
+        height: "auto",
+        opacity: 1,
         duration: 0.6,
-        ease: "expo.inOut"
+        ease: "expo.inOut",
+        overwrite: "auto"
       });
     }
+    setOpenIndex(index);
+  };
 
-    setOpenIndex(isOpening ? index : null);
+  const closeFAQ = (index: number) => {
+    if (contentRefs.current[index]) {
+      gsap.to(contentRefs.current[index], {
+        height: 0,
+        opacity: 0,
+        duration: 0.4,
+        ease: "power2.inOut",
+        overwrite: "auto"
+      });
+    }
+    setOpenIndex((prev) => (prev === index ? null : prev));
+  };
+
+  const toggleFAQ = (index: number) => {
+    if (openIndex === index) {
+      closeFAQ(index);
+    } else {
+      openFAQ(index);
+    }
   };
 
   return (
@@ -79,7 +106,12 @@ export default function FAQ() {
 
           <div className="border-t border-black/10">
             {FAQ_DATA.map((item, i) => (
-              <div key={i} className="border-b border-black/10">
+              <div
+                key={i}
+                className="border-b border-black/10"
+                onMouseEnter={() => openFAQ(i)}
+                onMouseLeave={() => closeFAQ(i)}
+              >
                 <button
                   onClick={() => toggleFAQ(i)}
                   className="w-full py-6 lg:py-8 flex items-center text-left group"

@@ -95,7 +95,7 @@ export default function CategorySection() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative z-10 bg-black w-full lg:cursor-none">
+    <div ref={containerRef} data-no-cursor className="relative z-10 bg-black w-full lg:cursor-none">
       
       {/* CUSTOM CURSOR */}
       <div 

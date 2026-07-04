@@ -75,13 +75,7 @@ export default function About() {
           </span>
         </div>
 
-        {/* Middle Row: Responsive "WE ARE" */}
-        <div className="flex items-center justify-center">
-          <h2 className="text-[14vw] md:text-[10vw] font-serif uppercase text-[#3D2B1F] tracking-tighter leading-none flex items-center gap-[45vw] md:gap-[23vw]">
-            <span>We</span>
-            <span>Are</span>
-          </h2>
-        </div>
+
 
         {/* Bottom Row: Responsive Stack */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-8 md:gap-0 pointer-events-auto">

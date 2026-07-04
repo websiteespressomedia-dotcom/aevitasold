@@ -137,13 +137,13 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
             <div className="flex flex-col lg:flex-row lg:items-center gap-6 w-full justify-end">
               {/* Category / Finish Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-[8px] uppercase tracking-widest text-zinc-500 font-bold w-12 shrink-0">Finish:</span>
+                <span className="text-[11px] md:text-[12px] uppercase tracking-widest text-zinc-400 font-bold w-14 md:w-16 shrink-0">Finish:</span>
                 <div className="flex gap-2 overflow-x-auto w-full pb-1 no-scrollbar overscroll-x-contain touch-pan-x">
                   {['All', 'Liso', 'Carving', 'Highglossy', 'Glossy', 'Liso+Carving'].map((filter) => (
                     <button 
                       key={filter}
                       onClick={() => setActiveFilter(filter)}
-                      className={`px-3 py-1.5 border rounded-full text-[8px] md:text-[9px] uppercase tracking-widest transition-all whitespace-nowrap active:bg-zinc-200 ${
+                      className={`px-4 py-2 border rounded-full text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-widest transition-all whitespace-nowrap active:bg-zinc-200 ${
                         activeFilter === filter 
                           ? "bg-white text-black border-white" 
                           : "border-white/20 hover:bg-white hover:text-black"
@@ -160,13 +160,13 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
 
               {/* Sizes Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-[8px] uppercase tracking-widest text-zinc-500 font-bold w-12 shrink-0">Size:</span>
+                <span className="text-[11px] md:text-[12px] uppercase tracking-widest text-zinc-400 font-bold w-14 md:w-16 shrink-0">Size:</span>
                 <div className="flex gap-2 overflow-x-auto w-full pb-1 no-scrollbar overscroll-x-contain touch-pan-x">
                   {['All', '800x1600', '800x2400', '600x1200', '1200x1800'].map((sizeFilter) => (
                     <button 
                       key={sizeFilter}
                       onClick={() => setActiveSizeFilter(sizeFilter)}
-                      className={`px-3 py-1.5 border rounded-full text-[8px] md:text-[9px] uppercase tracking-widest transition-all whitespace-nowrap active:bg-zinc-200 ${
+                      className={`px-4 py-2 border rounded-full text-[10px] md:text-[11px] lg:text-[12px] uppercase tracking-widest transition-all whitespace-nowrap active:bg-zinc-200 ${
                         activeSizeFilter === sizeFilter 
                           ? "bg-white text-black border-white" 
                           : "border-white/20 hover:bg-white hover:text-black"
