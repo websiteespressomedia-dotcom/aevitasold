@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CollectionData, getCoverImage } from "@/lib/catalogueData";
+import { CollectionData, getCoverImage, getDriveViewUrl, getDriveDownloadUrl } from "@/lib/catalogueData";
 
 // Spine colour palette — cycles across all PDF cards
 const SPINE_COLORS = [
@@ -130,7 +130,8 @@ export default function CatalogueListingPage({ collection }: Props) {
           {collection.catalogues.map((item, index) => {
             const spineColor = SPINE_COLORS[index % SPINE_COLORS.length];
             const coverImage = getCoverImage(index);
-            const pdfUrl = `/catalogues/${collection.folder}/${encodeURIComponent(item.filename)}`;
+            const viewUrl     = getDriveViewUrl(item.driveId);
+            const downloadUrl = getDriveDownloadUrl(item.driveId);
 
             return (
               <motion.div
@@ -256,8 +257,9 @@ export default function CatalogueListingPage({ collection }: Props) {
                   <div className="flex gap-3 w-full">
                     {/* Download */}
                     <a
-                      href={pdfUrl}
-                      download={item.filename}
+                      href={downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group/btn relative flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 border border-white/10 rounded-full hover:border-orange-500/50 transition-all duration-500 overflow-hidden"
                       title={`Download ${item.displayName}`}
                     >
@@ -282,7 +284,7 @@ export default function CatalogueListingPage({ collection }: Props) {
 
                     {/* View / Open */}
                     <a
-                      href={pdfUrl}
+                      href={viewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group/view relative flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 border border-white/10 rounded-full hover:border-orange-500/50 transition-all duration-500 overflow-hidden"
