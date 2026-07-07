@@ -139,27 +139,18 @@ export default function Hero() {
         ease: "none"
       }, 0);
 
-      // Part B: Move columns up at different speeds, AND spread horizontally during scroll!
+      // Part B: Move columns up at different speeds. NO HORIZONTAL MOVEMENT.
       
-      // Left column: scrolls up and progressively pushes left to hit the wall
-      scrollTl.to(colLeftRef.current, {
+      // Outer columns slower (lag)
+      scrollTl.to([colLeftRef.current, colRightRef.current], {
         yPercent: -35,
-        x: "-12vw", // Animates outwards during the scroll
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Center column: scrolls up faster, stays centered horizontally
+      // Center column faster
       scrollTl.to(colCenterRef.current, {
         yPercent: -65,
-        duration: 1,
-        ease: "none"
-      }, 0);
-
-      // Right column: scrolls up and progressively pushes right to hit the wall
-      scrollTl.to(colRightRef.current, {
-        yPercent: -35,
-        x: "12vw", // Animates outwards during the scroll
         duration: 1,
         ease: "none"
       }, 0);
@@ -179,10 +170,10 @@ export default function Hero() {
       {/* ── Pinned fullscreen section ── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
-        {/* ── 3-Column Image Grid (Starts normal, spreads during scroll) ── */}
+        {/* ── 3-Column Image Grid (Normal gap, fixed in center) ── */}
         <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 pt-[10vh]">
           
-          {/* Col 1 (Outer Left) */}
+          {/* Col 1 */}
           <div ref={colLeftRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 will-change-transform">
             {col1.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
@@ -191,7 +182,7 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Col 2 (Center) - offset vertically */}
+          {/* Col 2 */}
           <div ref={colCenterRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[15vh] will-change-transform">
             {col2.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[4/5]">
@@ -200,7 +191,7 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Col 3 (Outer Right) */}
+          {/* Col 3 */}
           <div ref={colRightRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[5vh] will-change-transform">
             {col3.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
@@ -236,7 +227,7 @@ export default function Hero() {
               <span className="block italic font-light">Ceramics</span>
             </h1>
 
-            {/* Subtitle and CTAs grouped DIRECTLY below the title, exactly like the reference screenshot */}
+            {/* Subtitle and CTAs grouped DIRECTLY below the title, like the reference screenshot */}
             <div ref={subRef} className="mt-8 flex flex-col items-center gap-8 w-full pointer-events-auto">
               <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-800 text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
                 Porcelain Tile Manufacturer &amp; Exporter
