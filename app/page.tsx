@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <main>
       <QuotePopup />
-      <Hero products={products} />
+      <Hero />
       <About />
       <Collections />
       <Sizes />
