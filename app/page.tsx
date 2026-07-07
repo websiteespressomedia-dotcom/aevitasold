@@ -1,6 +1,5 @@
 import { getAllProducts } from "@/lib/products";
 import Hero from "@/components/home/Hero";
-import HeroIntro from "@/components/home/HeroIntro";
 import About from "@/components/home/About";
 import Collections from "@/components/home/CollectionsSection";
 import Sizes from "@/components/home/SizesShowcase";
@@ -39,7 +38,6 @@ export default function Home() {
     <main>
       <QuotePopup />
       <Hero products={products} />
-      <HeroIntro />
       <About />
       <Collections />
       <Sizes />
