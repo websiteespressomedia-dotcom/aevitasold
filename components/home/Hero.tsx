@@ -139,32 +139,32 @@ export default function Hero() {
         ease: "none"
       }, 0);
 
-      // Part B: Move columns up at different speeds AND spread to the walls!
+      // Part B: Move columns up at different speeds, AND spread horizontally during scroll!
       
-      // Left column: scrolls up and pushes slightly left to hug the wall
+      // Left column: scrolls up and progressively pushes left to hit the wall
       scrollTl.to(colLeftRef.current, {
         yPercent: -35,
-        xPercent: -15, // Spread to wall
+        x: "-12vw", // Animates outwards during the scroll
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Center column: scrolls up faster
+      // Center column: scrolls up faster, stays centered horizontally
       scrollTl.to(colCenterRef.current, {
         yPercent: -65,
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Right column: scrolls up and pushes slightly right to hug the wall
+      // Right column: scrolls up and progressively pushes right to hit the wall
       scrollTl.to(colRightRef.current, {
         yPercent: -35,
-        xPercent: 15, // Spread to wall
+        x: "12vw", // Animates outwards during the scroll
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Part C: Subtitle and CTAs fade in right below the title (75 -> 100%)
+      // Part C: Subtitle and CTAs fade in at the very end of the scrub (75 -> 100%)
       scrollTl.to(subRef.current, {
         opacity: 1,
         y: 0,
@@ -179,11 +179,11 @@ export default function Hero() {
       {/* ── Pinned fullscreen section ── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
-        {/* ── 3-Column Image Grid (Spread to walls) ── */}
-        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-between px-0 pt-[10vh]">
+        {/* ── 3-Column Image Grid (Starts normal, spreads during scroll) ── */}
+        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 pt-[10vh]">
           
-          {/* Col 1 (Outer Left) - pulled completely to the left edge */}
-          <div ref={colLeftRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 will-change-transform -ml-[5%]">
+          {/* Col 1 (Outer Left) */}
+          <div ref={colLeftRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 will-change-transform">
             {col1.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
@@ -191,8 +191,8 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Col 2 (Center) - offset vertically to create staggered layout */}
-          <div ref={colCenterRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 mt-[20vh] will-change-transform">
+          {/* Col 2 (Center) - offset vertically */}
+          <div ref={colCenterRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[15vh] will-change-transform">
             {col2.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[4/5]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
@@ -200,8 +200,8 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Col 3 (Outer Right) - pulled completely to the right edge */}
-          <div ref={colRightRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 mt-[10vh] will-change-transform -mr-[5%]">
+          {/* Col 3 (Outer Right) */}
+          <div ref={colRightRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[5vh] will-change-transform">
             {col3.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
