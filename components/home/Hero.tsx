@@ -10,21 +10,24 @@ import SplitType from "split-type";
 
 // ─── Image Data ──────────────────────────────────────────────────────────────
 const IMAGES = [
-  { src: "/images/previews/high_glossy/CRYSTAL GOLD.jpg", alt: "Crystal Gold - Luxury Living Room", aspect: "aspect-[3/4]", speed: 1.1, mt: "mt-0 lg:mt-12" },
-  { src: "/images/previews/Glossy/TRAVERTINO CLASSICO.jpg.jpg", alt: "Travertino Classico - Modern Interior", aspect: "aspect-square", speed: 0.8, mt: "mt-8 sm:mt-24 lg:mt-48" },
-  { src: "/images/previews/carving/ADLINE STATUARIO_EN-CR.jpg.jpg", alt: "Adline Statuario - Premium Bathroom", aspect: "aspect-[4/5]", speed: 1.4, mt: "mt-12 sm:mt-8 lg:mt-24" },
-  { src: "/images/previews/high_glossy/RAIN FOREST.jpg", alt: "Rain Forest - Open Kitchen", aspect: "aspect-[3/5]", speed: 0.9, mt: "mt-6 sm:mt-32 lg:mt-0" },
-  
-  { src: "/images/previews/carving/CORTEN BEIGE.jpg.jpg", alt: "Corten Beige - Architectural Space", aspect: "aspect-[4/3]", speed: 1.25, mt: "mt-16 sm:mt-12 lg:mt-56" },
-  { src: "/images/previews/high_glossy/ARMANI TAUPE.jpg", alt: "Armani Taupe - High Gloss Interior", aspect: "aspect-square", speed: 1.0, mt: "mt-8 sm:mt-40 lg:mt-12" },
-  { src: "/images/previews/Glossy/BELLAGIO CREMA.jpg.jpg", alt: "Bellagio Crema - Elegant Floor", aspect: "aspect-[3/4]", speed: 0.75, mt: "mt-12 sm:mt-16 lg:mt-64" },
-  { src: "/images/previews/carving/MOCA RIVER.png.jpg", alt: "Moca River - Bedroom Preview", aspect: "aspect-[4/5]", speed: 1.35, mt: "mt-20 sm:mt-48 lg:mt-32" },
-  
-  { src: "/images/previews/high_glossy/PERSIAN BLUE.jpg", alt: "Persian Blue - Luxury Bathroom", aspect: "aspect-[4/5]", speed: 0.95, mt: "mt-10 sm:mt-20 lg:mt-16" },
-  { src: "/images/previews/Glossy/TRI LITE GREY.jpg.jpg", alt: "Tri Lite Grey - Outdoor Terrace", aspect: "aspect-square", speed: 1.5, mt: "mt-24 sm:mt-56 lg:mt-72" },
-  { src: "/images/previews/high_glossy/MOUNTAIN BLACK.jpg", alt: "Mountain Black - Commercial Space", aspect: "aspect-[3/4]", speed: 0.85, mt: "mt-14 sm:mt-12 lg:mt-8" },
-  { src: "/images/previews/carving/ALEXA MOON_EN.jpg.jpg", alt: "Alexa Moon - Hotel Lobby", aspect: "aspect-[4/3]", speed: 1.2, mt: "mt-32 sm:mt-40 lg:mt-40" },
+  { src: "/images/previews/high_glossy/CRYSTAL GOLD.jpg", alt: "Crystal Gold - Luxury Living Room" },
+  { src: "/images/previews/Glossy/TRAVERTINO CLASSICO.jpg.jpg", alt: "Travertino Classico - Modern Interior" },
+  { src: "/images/previews/carving/ADLINE STATUARIO_EN-CR.jpg.jpg", alt: "Adline Statuario - Premium Bathroom" },
+  { src: "/images/previews/high_glossy/RAIN FOREST.jpg", alt: "Rain Forest - Open Kitchen" },
+  { src: "/images/previews/carving/CORTEN BEIGE.jpg.jpg", alt: "Corten Beige - Architectural Space" },
+  { src: "/images/previews/high_glossy/ARMANI TAUPE.jpg", alt: "Armani Taupe - High Gloss Interior" },
+  { src: "/images/previews/Glossy/BELLAGIO CREMA.jpg.jpg", alt: "Bellagio Crema - Elegant Floor" },
+  { src: "/images/previews/carving/MOCA RIVER.png.jpg", alt: "Moca River - Bedroom Preview" },
+  { src: "/images/previews/high_glossy/PERSIAN BLUE.jpg", alt: "Persian Blue - Luxury Bathroom" },
+  { src: "/images/previews/Glossy/TRI LITE GREY.jpg.jpg", alt: "Tri Lite Grey - Outdoor Terrace" },
+  { src: "/images/previews/high_glossy/MOUNTAIN BLACK.jpg", alt: "Mountain Black - Commercial Space" },
+  { src: "/images/previews/carving/ALEXA MOON_EN.jpg.jpg", alt: "Alexa Moon - Hotel Lobby" },
 ];
+
+const FULL_IMAGE = {
+  src: "/images/previews/high_glossy/ARMANI TAUPE.jpg",
+  alt: "Armani Taupe high gloss porcelain tile — luxury interior by Aevitas Ceramics",
+};
 
 // ─── Magnetic Button Component ───────────────────────────────────────────────
 function MagneticButton({ children, className, href, primary }: { children: React.ReactNode, className?: string, href: string, primary?: boolean }) {
@@ -60,7 +63,6 @@ function MagneticButton({ children, className, href, primary }: { children: Reac
       }`}
     >
       <span ref={textRef} className="relative z-10 will-change-transform">{children}</span>
-      {/* Soft Glow */}
       {primary && <div className="absolute inset-0 z-0 bg-white/20 opacity-0 hover:opacity-100 transition-opacity duration-300 blur-lg rounded-full pointer-events-none" />}
     </Link>
   );
@@ -70,157 +72,163 @@ function MagneticButton({ children, className, href, primary }: { children: Reac
 export default function Hero() {
   const outerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const kickerRef = useRef<HTMLParagraphElement>(null);
   const subRef = useRef<HTMLDivElement>(null);
-  const gridWrapperRef = useRef<HTMLDivElement>(null);
+  const fullImgRef = useRef<HTMLDivElement>(null);
+  
+  const colLeftRef = useRef<HTMLDivElement>(null);
+  const colCenterRef = useRef<HTMLDivElement>(null);
+  const colRightRef = useRef<HTMLDivElement>(null);
+
+  // Split images into 3 columns sequentially: Col 1, Col 2, Col 3
+  const col1 = IMAGES.filter((_, i) => i % 3 === 0);
+  const col2 = IMAGES.filter((_, i) => i % 3 === 1);
+  const col3 = IMAGES.filter((_, i) => i % 3 === 2);
 
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
     
     if (!outerRef.current || !titleRef.current) return;
-
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // 1. Initial Load Animation
     const split = new SplitType(titleRef.current, { types: 'chars,words' });
     
-    // Set initial states
+    gsap.set(fullImgRef.current, { scale: 1.05, opacity: 0 });
     gsap.set(split.chars, { y: 80, opacity: 0, rotateX: -40 });
-    gsap.set(subRef.current, { y: 40, opacity: 0 });
-    gsap.set(".tile-item", { y: 150, opacity: 0 });
-    gsap.set(".tile-img", { scale: 1.15 });
+    gsap.set(kickerRef.current, { y: 20, opacity: 0 });
+    gsap.set(subRef.current, { opacity: 0, y: 30 });
+    
+    // Position columns slightly below to give a nice scroll entrance
+    gsap.set([colLeftRef.current, colCenterRef.current, colRightRef.current], { y: "15vh" });
 
     const loadTl = gsap.timeline({ defaults: { ease: "power4.out" } });
     
-    // Hero fades in & Heading reveals
-    loadTl.to(split.chars, {
-      y: 0,
-      opacity: 1,
-      rotateX: 0,
-      stagger: 0.02,
-      duration: 1.4,
-      delay: 0.2
-    })
-    // Subheading & CTAs fade upward
-    .to(subRef.current, {
-      y: 0,
-      opacity: 1,
-      duration: 1.2,
-    }, "-=1.0")
-    // Tile images fade in one after another
-    .to(".tile-item", {
-      y: 0,
-      opacity: 1,
-      stagger: 0.04,
-      duration: 1.4,
-    }, "-=1.2")
-    // Images scale from 1.15 -> 1
-    .to(".tile-img", {
-      scale: 1,
-      stagger: 0.04,
-      duration: 1.6,
-      ease: "power3.out"
-    }, "-=1.4");
+    loadTl
+      .to(fullImgRef.current, { scale: 1, opacity: 1, duration: 1.6 })
+      .to(kickerRef.current, { y: 0, opacity: 1, duration: 1 }, "-=1.0")
+      .to(split.chars, {
+        y: 0,
+        opacity: 1,
+        rotateX: 0,
+        stagger: 0.02,
+        duration: 1.4,
+      }, "-=1.0");
 
-    // 2. Scroll-driven Grid Animation
+    // 2. Scroll-driven Sequence
     if (!prefersReduced) {
-      // Main grid wrapper moves up
-      gsap.to(gridWrapperRef.current, {
-        y: "-30vh",
-        ease: "none",
+      const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: outerRef.current,
           start: "top top",
-          end: "bottom top",
-          scrub: 1.5,
+          end: "bottom bottom",
+          scrub: 1,
         }
       });
 
-      // Individual tile parallax (different speeds)
-      gsap.utils.toArray(".tile-item").forEach((el: any) => {
-        const speed = parseFloat(el.getAttribute("data-speed")) || 1;
-        gsap.to(el, {
-          y: () => -(window.innerHeight * speed * 0.9),
-          ease: "none",
-          scrollTrigger: {
-            trigger: outerRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1.5,
-          }
-        });
-      });
+      // Part A: Fade/scale out full image, and transition text color to black (0 -> 25%)
+      scrollTl.to(fullImgRef.current, {
+        opacity: 0,
+        scale: 1.05,
+        duration: 0.25,
+        ease: "none"
+      }, 0);
+      
+      scrollTl.to([titleRef.current, kickerRef.current], {
+        color: "#1c1917", // text-stone-900
+        duration: 0.25,
+        ease: "none"
+      }, 0);
 
-      // 3. Very subtle mouse parallax
-      const parallaxWrappers = gsap.utils.toArray(".parallax-wrapper");
-      
-      const onMouseMove = (e: MouseEvent) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 20;
-        const y = (e.clientY / window.innerHeight - 0.5) * 20;
-        
-        gsap.to(parallaxWrappers, {
-          x,
-          y,
-          duration: 1.2,
-          ease: "power2.out",
-          overwrite: "auto"
-        });
-      };
-      
-      window.addEventListener("mousemove", onMouseMove, { passive: true });
-      
-      return () => {
-        window.removeEventListener("mousemove", onMouseMove);
-      };
+      // Part B: Move columns up at different speeds
+      // Outer columns slower (lag)
+      scrollTl.to([colLeftRef.current, colRightRef.current], {
+        yPercent: -35,
+        duration: 1,
+        ease: "none"
+      }, 0);
+
+      // Center column faster
+      scrollTl.to(colCenterRef.current, {
+        yPercent: -65,
+        duration: 1,
+        ease: "none"
+      }, 0);
+
+      // Part C: Subtitle and CTAs fade in at the end (75 -> 100%)
+      scrollTl.to(subRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 0.25,
+        ease: "power2.out"
+      }, 0.75);
     }
   }, { scope: outerRef });
 
   return (
-    <div ref={outerRef} className="relative h-[300vh] w-full bg-[#F3F0EB]">
+    <div ref={outerRef} className="relative h-[400vh] w-full bg-[#F3F0EB]">
       {/* ── Pinned fullscreen section ── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
-        {/* ── Background Grid ── */}
-        <div ref={gridWrapperRef} className="absolute inset-0 z-0 w-full min-h-[250vh] pointer-events-none">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 w-full pt-[15vh]">
-            {IMAGES.map((img, i) => (
-              <div 
-                key={i} 
-                className={`tile-item relative overflow-hidden rounded-md shadow-2xl will-change-transform opacity-0 ${img.aspect} ${img.mt}`}
-                data-speed={img.speed}
-              >
-                <div className="parallax-wrapper w-full h-full relative will-change-transform">
-                  <Image 
-                    src={img.src} 
-                    alt={img.alt} 
-                    fill 
-                    className="tile-img object-cover will-change-transform" 
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    priority={i < 4}
-                  />
-                  {/* Subtle overlay for depth */}
-                  <div className="absolute inset-0 bg-black/5" />
-                </div>
+        {/* ── 3-Column Image Grid ── */}
+        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 pt-[10vh]">
+          {/* Col 1 (Outer) */}
+          <div ref={colLeftRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 will-change-transform">
+            {col1.map((img, i) => (
+              <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
+              </div>
+            ))}
+          </div>
+          {/* Col 2 (Center) - offset vertically to create staggered layout */}
+          <div ref={colCenterRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[15vh] will-change-transform">
+            {col2.map((img, i) => (
+              <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[4/5]">
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
+              </div>
+            ))}
+          </div>
+          {/* Col 3 (Outer) - slight offset from col 1 */}
+          <div ref={colRightRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[5vh] will-change-transform">
+            {col3.map((img, i) => (
+              <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
               </div>
             ))}
           </div>
         </div>
 
-        {/* ── Center Content ── */}
-        {/* Soft radial gradient to ensure text legibility against any image */}
-        <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(243,240,235,0.92)_0%,rgba(243,240,235,0.6)_30%,rgba(243,240,235,0)_60%)] pointer-events-none" />
+        {/* ── Fullbleed Hero Image (starts on top, fades out) ── */}
+        <div ref={fullImgRef} className="absolute inset-0 z-20 will-change-transform pointer-events-none">
+          <Image src={FULL_IMAGE.src} alt={FULL_IMAGE.alt} fill priority quality={90} className="object-cover" sizes="100vw" />
+          {/* Subtle dark overlay so initial white text pops */}
+          <div className="absolute inset-0 bg-black/25" />
+        </div>
 
-        <div className="relative z-20 flex flex-col items-center justify-center text-stone-900 w-full px-4">
-          <h1 
-            ref={titleRef} 
-            className="text-[15vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.85] font-serif text-center tracking-tighter"
-            style={{ perspective: "1000px" }}
-          >
-            <span className="block"><span className="block">Aevitas</span></span>
-            <span className="block italic font-light"><span className="block">Ceramics</span></span>
-          </h1>
+        {/* ── Soft radial gradient for text legibility over the scrolling grid ── */}
+        <div className="absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(243,240,235,0.85)_0%,rgba(243,240,235,0.4)_40%,rgba(243,240,235,0)_70%)] pointer-events-none" />
+
+        {/* ── Center Content (Always on top) ── */}
+        <div className="relative z-30 flex flex-col items-center justify-center w-full px-4 h-full pointer-events-none">
           
-          <div ref={subRef} className="mt-8 flex flex-col items-center gap-8 w-full">
-            <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-700 text-center font-medium max-w-sm sm:max-w-md lg:max-w-none">
+          {/* Text starts white over dark image, then animates to black */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-full text-white">
+            <p ref={kickerRef} className="text-[9px] uppercase tracking-[0.5em] mb-6 font-medium">
+              Est. 2012 · India
+            </p>
+            <h1 
+              ref={titleRef} 
+              className="text-[15vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.85] font-serif text-center tracking-tighter"
+              style={{ perspective: "1000px" }}
+            >
+              <span className="block">Aevitas</span>
+              <span className="block italic font-light">Ceramics</span>
+            </h1>
+          </div>
+          
+          {/* Subtitle and CTAs fade in via scroll scrub towards the end */}
+          <div ref={subRef} className="absolute bottom-[10vh] flex flex-col items-center gap-8 w-full pointer-events-auto">
+            <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-800 text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
               Porcelain Tile Manufacturer &amp; Exporter
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
@@ -232,6 +240,7 @@ export default function Hero() {
               </MagneticButton>
             </div>
           </div>
+          
         </div>
 
       </div>
