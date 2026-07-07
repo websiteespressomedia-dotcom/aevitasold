@@ -58,12 +58,11 @@ function MagneticButton({ children, className, href, primary }: { children: Reac
       onMouseLeave={handleMouseLeave}
       className={`relative inline-flex items-center justify-center overflow-hidden transition-all duration-300 rounded-sm hover:scale-105 active:scale-95 will-change-transform ${className} ${
         primary 
-          ? 'bg-stone-900 text-white hover:shadow-[0_0_24px_rgba(0,0,0,0.4)]' 
-          : 'border border-stone-400 text-stone-800 hover:border-stone-900 bg-white/60 backdrop-blur-md hover:shadow-[0_0_20px_rgba(0,0,0,0.15)]'
+          ? 'bg-stone-900 text-white hover:shadow-[0_0_24px_rgba(0,0,0,0.2)]' 
+          : 'border border-stone-400 text-stone-800 hover:border-stone-900 hover:shadow-[0_0_20px_rgba(0,0,0,0.1)]'
       }`}
     >
       <span ref={textRef} className="relative z-10 will-change-transform">{children}</span>
-      {primary && <div className="absolute inset-0 z-0 bg-white/20 opacity-0 hover:opacity-100 transition-opacity duration-300 blur-lg rounded-full pointer-events-none" />}
     </Link>
   );
 }
@@ -80,7 +79,7 @@ export default function Hero() {
   const colCenterRef = useRef<HTMLDivElement>(null);
   const colRightRef = useRef<HTMLDivElement>(null);
 
-  // Split images into 3 columns sequentially: Col 1, Col 2, Col 3
+  // Split images into 3 columns
   const col1 = IMAGES.filter((_, i) => i % 3 === 0);
   const col2 = IMAGES.filter((_, i) => i % 3 === 1);
   const col3 = IMAGES.filter((_, i) => i % 3 === 2);
@@ -140,22 +139,32 @@ export default function Hero() {
         ease: "none"
       }, 0);
 
-      // Part B: Move columns up at different speeds
-      // Outer columns slower (lag)
-      scrollTl.to([colLeftRef.current, colRightRef.current], {
+      // Part B: Move columns up at different speeds AND spread to the walls!
+      
+      // Left column: scrolls up and pushes slightly left to hug the wall
+      scrollTl.to(colLeftRef.current, {
         yPercent: -35,
+        xPercent: -15, // Spread to wall
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Center column faster
+      // Center column: scrolls up faster
       scrollTl.to(colCenterRef.current, {
         yPercent: -65,
         duration: 1,
         ease: "none"
       }, 0);
 
-      // Part C: Subtitle and CTAs fade in at the end (75 -> 100%)
+      // Right column: scrolls up and pushes slightly right to hug the wall
+      scrollTl.to(colRightRef.current, {
+        yPercent: -35,
+        xPercent: 15, // Spread to wall
+        duration: 1,
+        ease: "none"
+      }, 0);
+
+      // Part C: Subtitle and CTAs fade in right below the title (75 -> 100%)
       scrollTl.to(subRef.current, {
         opacity: 1,
         y: 0,
@@ -170,49 +179,51 @@ export default function Hero() {
       {/* ── Pinned fullscreen section ── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
-        {/* ── 3-Column Image Grid ── */}
-        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 pt-[10vh]">
-          {/* Col 1 (Outer) */}
-          <div ref={colLeftRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 will-change-transform">
+        {/* ── 3-Column Image Grid (Spread to walls) ── */}
+        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-between px-0 pt-[10vh]">
+          
+          {/* Col 1 (Outer Left) - pulled completely to the left edge */}
+          <div ref={colLeftRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 will-change-transform -ml-[5%]">
             {col1.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
               </div>
             ))}
           </div>
+
           {/* Col 2 (Center) - offset vertically to create staggered layout */}
-          <div ref={colCenterRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[15vh] will-change-transform">
+          <div ref={colCenterRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 mt-[20vh] will-change-transform">
             {col2.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[4/5]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
               </div>
             ))}
           </div>
-          {/* Col 3 (Outer) - slight offset from col 1 */}
-          <div ref={colRightRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[5vh] will-change-transform">
+
+          {/* Col 3 (Outer Right) - pulled completely to the right edge */}
+          <div ref={colRightRef} className="w-[30%] lg:w-[25%] flex flex-col gap-16 sm:gap-24 lg:gap-32 mt-[10vh] will-change-transform -mr-[5%]">
             {col3.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
               </div>
             ))}
           </div>
+
         </div>
 
         {/* ── Fullbleed Hero Image (starts on top, fades out) ── */}
         <div ref={fullImgRef} className="absolute inset-0 z-20 will-change-transform pointer-events-none">
           <Image src={FULL_IMAGE.src} alt={FULL_IMAGE.alt} fill priority quality={90} className="object-cover" sizes="100vw" />
-          {/* Subtle dark overlay so initial white text pops */}
           <div className="absolute inset-0 bg-black/25" />
         </div>
 
         {/* ── Soft radial gradient for text legibility over the scrolling grid ── */}
-        <div className="absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(243,240,235,0.85)_0%,rgba(243,240,235,0.4)_40%,rgba(243,240,235,0)_70%)] pointer-events-none" />
+        <div className="absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(243,240,235,0.85)_0%,rgba(243,240,235,0)_60%)] pointer-events-none" />
 
         {/* ── Center Content (Always on top) ── */}
         <div className="relative z-30 flex flex-col items-center justify-center w-full px-4 h-full pointer-events-none">
           
-          {/* Text starts white over dark image, then animates to black */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-full text-white">
+          <div className="flex flex-col items-center w-full text-white">
             <p ref={kickerRef} className="text-[9px] uppercase tracking-[0.5em] mb-6 font-medium">
               Est. 2012 · India
             </p>
@@ -224,20 +235,20 @@ export default function Hero() {
               <span className="block">Aevitas</span>
               <span className="block italic font-light">Ceramics</span>
             </h1>
-          </div>
-          
-          {/* Subtitle and CTAs fade in via scroll scrub towards the end */}
-          <div ref={subRef} className="absolute bottom-[10vh] flex flex-col items-center gap-8 w-full pointer-events-auto">
-            <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-800 text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
-              Porcelain Tile Manufacturer &amp; Exporter
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-              <MagneticButton href="/collections" primary className="px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold w-full sm:w-auto">
-                Explore Collections
-              </MagneticButton>
-              <MagneticButton href="/contact" className="px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold w-full sm:w-auto">
-                Trade Enquiry
-              </MagneticButton>
+
+            {/* Subtitle and CTAs grouped DIRECTLY below the title, exactly like the reference screenshot */}
+            <div ref={subRef} className="mt-8 flex flex-col items-center gap-8 w-full pointer-events-auto">
+              <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-800 text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
+                Porcelain Tile Manufacturer &amp; Exporter
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                <MagneticButton href="/collections" primary className="px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold w-full sm:w-auto">
+                  Explore Collections
+                </MagneticButton>
+                <MagneticButton href="/contact" className="px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold w-full sm:w-auto">
+                  Trade Enquiry
+                </MagneticButton>
+              </div>
             </div>
           </div>
           
