@@ -127,7 +127,7 @@ export default function SeoBlock() {
           </div>
 
           {/* Body Paragraphs */}
-          <div className="space-y-8 text-[18px] md:text-[22px] text-[#3D2B1F]/75 leading-[1.6] md:leading-[1.5] font-serif max-w-4xl">
+          <div className="space-y-6 text-[15px] md:text-[17px] text-[#3D2B1F]/75 leading-[1.6] md:leading-[1.6] font-serif max-w-4xl">
             <p>
               Aevitas Ceramics is a porcelain tile exporter and manufacturer based in India, specialising in{" "}
               <Link href="/large-format-porcelain-tiles" className="font-semibold text-[#3D2B1F] hover:text-orange-600 transition-colors">

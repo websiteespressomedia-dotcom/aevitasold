@@ -40,6 +40,9 @@ function matchScore(prodName: string, prevName: string): number {
     .replace(/\(idkc-005\)/g, "")
     .replace(/f\d+.*$/g, "")
     .replace(/copy/g, "")
+    .replace(/_r\d+.*$/gi, "")
+    .replace(/\sr\d+.*$/gi, "")
+    .replace(/_hl_.*$/gi, "")
     .replace(/[^a-z0-9]/g, "");
     
   const cleanPrev = cleanPrevExt.toLowerCase()
@@ -156,6 +159,10 @@ export function getBaseName(fileName: string): string {
   name = name.replace(/\(IDKC-005\)/g, "");
   name = name.replace(/COPY/g, "");
   name = name.replace(/\(\d+\)/g, "");
+  name = name.replace(/_R\d+.*$/i, "");
+  name = name.replace(/\sR\d+.*$/i, "");
+  name = name.replace(/_HL.*$/i, "");
+  name = name.replace(/\s\d+[A-Z]?$/i, "");
   
   let words = name.split(/[\s_-]+/);
   words = words.filter(w => w.length > 0);

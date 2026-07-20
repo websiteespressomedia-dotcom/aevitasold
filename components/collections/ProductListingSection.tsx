@@ -17,7 +17,7 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeSizeFilter, setActiveSizeFilter] = useState("All");
   const [products, setProducts] = useState<any[]>(initialProducts);
-  const [visibleCount, setVisibleCount] = useState(8);
+  const [visibleCount, setVisibleCount] = useState(4); // Show 4 products initially
 
   const filteredProducts = products.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase());
@@ -29,7 +29,7 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
   useEffect(() => {
-    setVisibleCount(8);
+    setVisibleCount(4);
   }, [search, activeFilter, activeSizeFilter]);
 
   useEffect(() => {
@@ -186,7 +186,7 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
       <div className="py-8 md:py-16 px-4 md:px-12 lg:px-20">
         <div 
           ref={gridRef}
-          className="grid grid-cols-2 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-10 md:gap-8"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-8 items-start"
         >
           {displayedProducts.length > 0 ? (
             displayedProducts.map((p, i) => {
@@ -196,10 +196,17 @@ export default function ProductListingSection({ initialProducts = [] }: { initia
                 : pathname.includes("porcelain-slab-tiles") 
                   ? "/porcelain-slab-tiles" 
                   : "/porcelain-floor-tiles";
+              const sizeStr = p.size || "1000x1000";
+              const [wStr, hStr] = sizeStr.toLowerCase().split("x");
+              const tWidth = parseInt(wStr) || 1000;
+              const tHeight = parseInt(hStr) || 1000;
+              const dynamicAspectRatio = `${tWidth} / ${tHeight}`;
+              
               return (
-                <Link href={`${urlPrefix}/${p.id}`} key={i} className="tile-wrapper group cursor-pointer will-change-opacity block">
+                <Link href={`${urlPrefix}/${p.id}`} key={i} className="tile-wrapper group cursor-pointer will-change-opacity block col-span-1 mx-auto w-full max-w-[260px] 2xl:max-w-[300px]">
                   <div 
-                    className="relative aspect-[3/4] bg-zinc-800 overflow-hidden rounded-sm translate-z-0"
+                    className="relative bg-zinc-800 overflow-hidden rounded-sm translate-z-0"
+                    style={{ aspectRatio: dynamicAspectRatio }}
                     onContextMenu={(e) => e.preventDefault()}
                   >
                     {/* Tile base image */}

@@ -54,8 +54,11 @@ export default function QuotePopup() {
   // Lock body scroll
   useEffect(() => {
     if (!mounted) return;
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (isOpen) {
+      const originalStyle = window.getComputedStyle(document.body).overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = originalStyle; };
+    }
   }, [isOpen, mounted]);
 
   // ESC key
@@ -146,9 +149,7 @@ export default function QuotePopup() {
             onClick={closeModal}
             style={{
               position: "fixed", inset: 0, zIndex: 9998,
-              background: "rgba(18,12,8,0.75)",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
+              background: "rgba(18,12,8,0.95)",
             }}
           />
 

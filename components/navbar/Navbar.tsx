@@ -82,13 +82,9 @@ export default function Navbar() {
           <div
             className="absolute inset-0 pointer-events-none transition-all duration-500 border-b border-[#3D2B1F]/5 shadow-sm"
             style={{
-              background: isOpen
-                ? "rgba(0, 0, 0, 0)"
-                : isDarkPage
-                ? "rgba(0,0,0,0.25)"
-                : "rgba(255, 255, 255, 0.95)",
-              backdropFilter: isOpen ? "none" : "blur(12px)",
-              WebkitBackdropFilter: isOpen ? "none" : "blur(12px)",
+              background: "transparent",
+              backdropFilter: isOpen ? "none" : "blur(4px)",
+              WebkitBackdropFilter: isOpen ? "none" : "blur(4px)",
             }}
           />
 

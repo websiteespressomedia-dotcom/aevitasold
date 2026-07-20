@@ -41,27 +41,28 @@ export default function SizeShowcase() {
     // Safely register plugin on the client-side
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      // Clear any previous inline styles just in case
-      gsap.set(tilesRef.current, { clearProps: "all" });
+    let mm = gsap.matchMedia();
 
+    // Clear any previous inline styles just in case
+    gsap.set(tilesRef.current, { clearProps: "all" });
+
+    mm.add("(min-width: 1024px)", () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top top",   // Only trigger when the section fully covers the screen
-          end: "+=250%",      // Increased scroll distance dramatically to make the animation much slower
-          scrub: 2.5,         // Increased inertia for a heavier, slower, and smoother feel
-          pin: true,          // Locks the section in place while the spin entrance happens
+          start: "top top",
+          end: "+=250%",
+          scrub: 2.5,
+          pin: true,
         }
       });
 
-      // Animate tiles completely bulletproof using fromTo
       tl.fromTo(tilesRef.current, 
         {
-          transformPerspective: 1500, // Fixes CSS 3D flattening from overflow-x-auto!
-          x: -600,        // Comes from the far left
-          z: -1000,       // Comes from far away back in deep space
-          rotationY: 180, // Rotated 180 degrees (spin)
+          transformPerspective: 1500,
+          x: -600,
+          z: -1000,
+          rotationY: 180,
           opacity: 0,
           scale: 0.8,
         },
@@ -74,13 +75,31 @@ export default function SizeShowcase() {
           scale: 1,
           transformOrigin: "center center",
           ease: "power2.out",
-          stagger: 0.35, // Increased stagger so each tile comes in more slowly after the other
+          stagger: 0.35,
         }
       );
+    });
 
-    }, containerRef);
+    mm.add("(max-width: 1023px)", () => {
+      gsap.fromTo(tilesRef.current,
+        { opacity: 0, y: 50 },
+        {
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 80%",
+          },
+          opacity: 1,
+          y: 0,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: "power3.out"
+        }
+      );
+    });
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+    };
   }, []);
 
   return (
@@ -123,7 +142,7 @@ export default function SizeShowcase() {
 
         {/* RIGHT COLUMN: TILES */}
         <div 
-          className="w-full lg:flex-1 flex items-end justify-start gap-6 md:gap-10 2xl:gap-16 overflow-x-auto pb-10 lg:mt-24 2xl:mt-32 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          className="w-full lg:flex-1 flex items-start lg:items-end justify-start gap-6 md:gap-10 2xl:gap-16 overflow-x-auto pb-10 mt-8 lg:mt-24 2xl:mt-32 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
         >
           {SIZES_DATA.map((item, i) => (

@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SplitType from "split-type";
+import Preloader from "@/components/common/Preloader";
 
-// ─── Image Data ──────────────────────────────────────────────────────────────
+// ─── Image Data (12 images for a long scroll, optimized for mobile) ───────────────
 const IMAGES = [
   { src: "/images/previews/high_glossy/CRYSTAL GOLD.jpg", alt: "Crystal Gold - Luxury Living Room" },
   { src: "/images/previews/Glossy/TRAVERTINO CLASSICO.jpg.jpg", alt: "Travertino Classico - Modern Interior" },
@@ -24,9 +25,8 @@ const IMAGES = [
   { src: "/images/previews/carving/ALEXA MOON_EN.jpg.jpg", alt: "Alexa Moon - Hotel Lobby" },
 ];
 
-const FULL_IMAGE = {
-  src: "/images/previews/high_glossy/ARMANI TAUPE.jpg",
-  alt: "Armani Taupe high gloss porcelain tile — luxury interior by Aevitas Ceramics",
+const FULL_VIDEO = {
+  src: "/videos/Natural texture. Modern precision.The Liso Collection by Aevitas Ceramics delivers authentic sto.mp4",
 };
 
 // ─── Magnetic Button Component ───────────────────────────────────────────────
@@ -79,12 +79,25 @@ export default function Hero() {
   const colCenterRef = useRef<HTMLDivElement>(null);
   const colRightRef = useRef<HTMLDivElement>(null);
 
+  const [showPreloader, setShowPreloader] = useState(true);
+  const [isReady, setIsReady] = useState(false);
+
+  React.useEffect(() => {
+    // Only show preloader once per session
+    if (sessionStorage.getItem("aevitas_preloader_done")) {
+      setShowPreloader(false);
+      setIsReady(true);
+    }
+  }, []);
+
   // Split images into 3 columns
   const col1 = IMAGES.filter((_, i) => i % 3 === 0);
   const col2 = IMAGES.filter((_, i) => i % 3 === 1);
   const col3 = IMAGES.filter((_, i) => i % 3 === 2);
 
   useGSAP(() => {
+    if (!isReady) return; // Wait for preloader to finish
+
     gsap.registerPlugin(ScrollTrigger);
     
     if (!outerRef.current || !titleRef.current) return;
@@ -98,8 +111,11 @@ export default function Hero() {
     gsap.set(kickerRef.current, { y: 20, opacity: 0 });
     gsap.set(subRef.current, { opacity: 0, y: 30 });
     
-    // Position columns slightly below to give a nice scroll entrance
-    gsap.set([colLeftRef.current, colCenterRef.current, colRightRef.current], { y: "15vh" });
+    // IMPORTANT SETUP FOR ALTERNATING SCROLL:
+    // Left and Right columns start COMPLETELY off-screen ABOVE the screen
+    gsap.set([colLeftRef.current, colRightRef.current], { yPercent: -100, y: 0 });
+    // Center column starts COMPLETELY off-screen BELOW the screen
+    gsap.set(colCenterRef.current, { yPercent: 0, y: "100vh" });
 
     const loadTl = gsap.timeline({ defaults: { ease: "power4.out" } });
     
@@ -125,98 +141,139 @@ export default function Hero() {
         }
       });
 
-      // Part A: Fade/scale out full image, and transition text color to black (0 -> 25%)
-      scrollTl.to(fullImgRef.current, {
-        opacity: 0,
-        scale: 1.05,
-        duration: 0.25,
-        ease: "none"
-      }, 0);
+      // Part A: Full image fades out quickly
+      scrollTl.fromTo(fullImgRef.current, 
+        { opacity: 1, scale: 1 },
+        {
+          opacity: 0,
+          scale: 1.05,
+          duration: 0.1, 
+          ease: "none",
+          force3D: true
+        }, 0);
       
-      scrollTl.to([titleRef.current, kickerRef.current], {
-        color: "#1c1917", // text-stone-900
-        duration: 0.25,
-        ease: "none"
-      }, 0);
+      scrollTl.fromTo([titleRef.current, kickerRef.current], 
+        { color: "#ffffff" },
+        {
+          color: "#4a3628", // Rich earthy brown
+          duration: 0.1,
+          ease: "none",
+          force3D: true
+        }, 0);
 
-      // Part B: Move columns up at different speeds. NO HORIZONTAL MOVEMENT.
-      
-      // Outer columns slower (lag)
+      // Part B: The Alternating Scroll!
+      // Outer columns (1 and 3) move DOWN from completely out of frame (top)
       scrollTl.to([colLeftRef.current, colRightRef.current], {
-        yPercent: -35,
-        duration: 1,
-        ease: "none"
-      }, 0);
+        yPercent: -20, // Animates from -100 down to -20
+        duration: 0.85,
+        ease: "none",
+        force3D: true
+      }, 0.05);
 
-      // Center column faster
+      // Center column (2) moves UP from completely out of frame (bottom)
       scrollTl.to(colCenterRef.current, {
-        yPercent: -65,
-        duration: 1,
-        ease: "none"
-      }, 0);
+        yPercent: -80, // Animates from 0 up to -80
+        y: "0vh",      // Animates from 100vh up to 0vh
+        duration: 0.85,
+        ease: "none",
+        force3D: true
+      }, 0.05);
 
-      // Part C: Subtitle and CTAs fade in at the very end of the scrub (75 -> 100%)
+      // Part C: The Grand Finale (Last 15% of the scroll)
+      
+      // 1. Remove the middle column (fades out completely)
+      scrollTl.to(colCenterRef.current, {
+        opacity: 0,
+        duration: 0.05,
+        ease: "power2.out",
+        force3D: true
+      }, 0.85);
+
+      // 2. Spread first and last columns to the left and right walls
+      scrollTl.to(colLeftRef.current, {
+        x: "-12vw",
+        duration: 0.1,
+        ease: "power2.inOut",
+        force3D: true
+      }, 0.85);
+
+      scrollTl.to(colRightRef.current, {
+        x: "12vw",
+        duration: 0.1,
+        ease: "power2.inOut",
+        force3D: true
+      }, 0.85);
+
+      // 3. Text description and 2 buttons show in the center space that just opened up
       scrollTl.to(subRef.current, {
         opacity: 1,
         y: 0,
-        duration: 0.25,
-        ease: "power2.out"
-      }, 0.75);
+        duration: 0.1,
+        ease: "power2.out",
+        force3D: true
+      }, 0.9);
     }
-  }, { scope: outerRef });
+  }, { scope: outerRef, dependencies: [isReady] });
 
   return (
-    <div ref={outerRef} className="relative h-[400vh] w-full bg-[#F3F0EB]">
-      {/* ── Pinned fullscreen section ── */}
+    <>
+      {showPreloader && (
+        <Preloader 
+          onReadyToReveal={() => setIsReady(true)}
+          onComplete={() => {
+            setShowPreloader(false);
+            sessionStorage.setItem("aevitas_preloader_done", "true");
+          }} 
+        />
+      )}
+      <div ref={outerRef} className="relative h-[600vh] w-full bg-[#F3F0EB]">
+        {/* ── Pinned fullscreen section ── */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
-        {/* ── 3-Column Image Grid (Normal gap, fixed in center) ── */}
-        <div className="absolute inset-0 z-10 w-full h-[200vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12 pt-[10vh]">
+        {/* ── 3-Column Image Grid ── */}
+        <div className="absolute inset-0 z-10 w-full h-[300vh] pointer-events-none flex justify-center gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-12">
           
-          {/* Col 1 */}
-          <div ref={colLeftRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 will-change-transform">
+          {/* Col 1 (Starts from Top, moves Down) */}
+          <div ref={colLeftRef} className="w-[30%] lg:w-[25%] flex flex-col gap-6 sm:gap-10 lg:gap-16 will-change-transform">
             {col1.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} unoptimized={true} />
               </div>
             ))}
           </div>
 
-          {/* Col 2 */}
-          <div ref={colCenterRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[15vh] will-change-transform">
+          {/* Col 2 (Starts from Bottom, moves Up) */}
+          <div ref={colCenterRef} className="w-[30%] lg:w-[25%] flex flex-col gap-6 sm:gap-10 lg:gap-16 mt-[10vh] will-change-transform">
             {col2.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[4/5]">
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} unoptimized={true} />
               </div>
             ))}
           </div>
 
-          {/* Col 3 */}
-          <div ref={colRightRef} className="w-1/3 flex flex-col gap-4 sm:gap-6 lg:gap-8 mt-[5vh] will-change-transform">
+          {/* Col 3 (Starts from Top, moves Down) */}
+          <div ref={colRightRef} className="w-[30%] lg:w-[25%] flex flex-col gap-6 sm:gap-10 lg:gap-16 mt-[5vh] will-change-transform">
             {col3.map((img, i) => (
               <div key={i} className="relative overflow-hidden rounded-md shadow-2xl aspect-[3/4]">
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} />
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 33vw, 25vw" priority={i < 2} unoptimized={true} />
               </div>
             ))}
           </div>
 
         </div>
 
-        {/* ── Fullbleed Hero Image (starts on top, fades out) ── */}
-        <div ref={fullImgRef} className="absolute inset-0 z-20 will-change-transform pointer-events-none">
-          <Image src={FULL_IMAGE.src} alt={FULL_IMAGE.alt} fill priority quality={90} className="object-cover" sizes="100vw" />
+        {/* ── Fullbleed Hero Video ── */}
+        <div ref={fullImgRef} className="absolute inset-0 z-20 will-change-transform pointer-events-none bg-black">
+          <video src={FULL_VIDEO.src} autoPlay loop muted playsInline className="object-cover w-full h-full" />
           <div className="absolute inset-0 bg-black/25" />
         </div>
 
-        {/* ── Soft radial gradient for text legibility over the scrolling grid ── */}
-        <div className="absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(243,240,235,0.85)_0%,rgba(243,240,235,0)_60%)] pointer-events-none" />
-
-        {/* ── Center Content (Always on top) ── */}
+        {/* ── Center Content ── */}
         <div className="relative z-30 flex flex-col items-center justify-center w-full px-4 h-full pointer-events-none">
           
           <div className="flex flex-col items-center w-full text-white">
             <p ref={kickerRef} className="text-[9px] uppercase tracking-[0.5em] mb-6 font-medium">
-              Est. 2012 · India
+              Est. 2025 · India
             </p>
             <h1 
               ref={titleRef} 
@@ -227,9 +284,9 @@ export default function Hero() {
               <span className="block italic font-light">Ceramics</span>
             </h1>
 
-            {/* Subtitle and CTAs grouped DIRECTLY below the title, like the reference screenshot */}
-            <div ref={subRef} className="mt-8 flex flex-col items-center gap-8 w-full pointer-events-auto">
-              <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-stone-800 text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
+            {/* Subtitle and CTAs grouped directly below */}
+            <div ref={subRef} className="mt-8 flex flex-col items-center gap-8 w-full pointer-events-auto opacity-0 translate-y-8">
+              <p className="text-[10px] sm:text-[11px] lg:text-xs uppercase tracking-[0.4em] text-[#4a3628] text-center font-bold max-w-sm sm:max-w-md lg:max-w-none">
                 Porcelain Tile Manufacturer &amp; Exporter
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
@@ -247,5 +304,6 @@ export default function Hero() {
 
       </div>
     </div>
+    </>
   );
 }

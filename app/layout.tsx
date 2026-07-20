@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Aevitas Ceramics" }],
   creator: "Aevitas Ceramics",
   publisher: "Aevitas Ceramics",
+  metadataBase: new URL("http://localhost:3001"),
   robots: {
     index: true,
     follow: true,

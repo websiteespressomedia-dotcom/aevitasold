@@ -167,7 +167,7 @@ export default function Footer() {
               <div className="w-6 h-4 border border-black rounded-full flex items-center justify-center text-[8px] font-black">
                 Ω
               </div>
-              <p className="text-[10px] font-bold uppercase tracking-tighter">designed by Espresso Media</p>
+              <p className="text-[10px] font-bold uppercase tracking-tighter">designed by the Espresso Media</p>
             </div>
           </div>
 
